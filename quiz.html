@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <style>:root:root{--navbg:#2a2d17}</style>
 <title>wellness quiz</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1113,7 +1112,7 @@ html{scroll-padding-top:74px}
       <div class="fright">
         <div class="fcols">
           <div><h4>saline (iv)</h4><ul id="fIV"></ul></div>
-          <div><h4>feel nume</h4><ul class="fsm"><li><a href="/glutathione">glutathione</a></li><li><a href="/nad">nad+</a></li></ul></div><div><h4>about nume</h4><ul class="fsm"><li><a href="/about">the club</a></li><li><a href="/quiz">find your journey quiz</a></li><li><a href="https://www.booknume.com/club" target="_blank" rel="noopener">contact us</a></li><li><a href="https://podcasts.apple.com/us/podcast/talk-science-to-me-with-nume/id6809019413" target="_blank" rel="noopener">podcast</a></li></ul></div>
+          <div><h4>feel nume</h4><ul class="fsm"><li><a href="/glutathione">glutathione</a></li><li><a href="/nad">nad+</a></li></ul></div><div><h4>about nume</h4><ul class="fsm"><li><a href="/about">the club</a></li><li><a href="/quiz">find your journey quiz</a></li><li><a href="https://www.booknume.com/club" target="_blank" rel="noopener">contact us</a></li><li><a href="https://podcasts.apple.com/us/podcast/talk-science-to-me-with-nume/id6809019413" target="_blank" rel="noopener">podcast</a></li><li><a href="/newtonume">new to nume iv</a></li><li><a href="/revivetravellp">nu revive for travel</a></li></ul></div>
         </div>
         <div class="fsocial"><h4>a <em>social wellness</em> club</h4><p>follow us and stay tuned.</p></div>
         <div class="fsoc-row">
@@ -1212,7 +1211,7 @@ const card2=(p,kind="iv")=>{const iv=kind==="iv",mail=kind==="mail",amt=iv||mail
 document.getElementById("railIVH").innerHTML=IV.map(p=>card2(p,"iv")).join("")+PUSH.map(p=>card2({...p,pill:"add on"},"push")).join("");
 
 // monthly home delivery (placeholder prices)
-const MAIL=[{id:"m-glut",img:"m-glut",n:"glutathione",form:"injection",price:"$142",cat:"detox",c:"#56637e"},{id:"m-nad",img:"m-nad",n:"nad+",form:"injection",price:"$99",cat:"age & clarity",c:"#3f8a5e"}];
+const MAIL=[{id:"m-glut",img:"m-glut",n:"glutathione",form:"injection",price:"$142",cat:"detox",c:"#56637e"},{id:"m-nad",img:"m-nad",n:"nad+",form:"injection",price:"$140",cat:"age & clarity",c:"#3f8a5e"}];
 document.getElementById("railNew").innerHTML=MAIL.filter(p=>p.id==="m-glut").map(p=>card2(p,"mail")).join("");
 document.getElementById("railNad").innerHTML=MAIL.filter(p=>p.n==="nad+").map(p=>card2(p,"mail")).join("");
 document.getElementById("railIV").innerHTML=MAIL.map(p=>card2(p,"mail")).join("")+IV.filter(p=>p.id!=="nad").map(p=>card2(p,"iv")).join("")+IV.filter(p=>p.id==="nad").map(p=>card2(p,"iv")).join("")+PUSH.map(p=>card2({...p,pill:"add on"},"push")).join("");
@@ -1427,7 +1426,7 @@ const D={
   note:"sourced from 503a or 503b pharmacies in the usa. free overnight shipping. this product requires medical clearance before purchase. purchase is final.",
   b1:"order now",b2:"how it works",
   fine:"administered under medical guidance using pharmaceutical-grade compounds. this is a compounded medication. compounded glutathione is not fda-approved; it is prepared by a state-licensed compounding pharmacy pursuant to a valid prescription for an individual patient and is dispensed only after evaluation and clearance by a licensed medical provider. glutathione is not intended for skin lightening. tell your provider about any medications, allergies, asthma, or pregnancy before use. cited human studies used oral glutathione or glutathione building blocks, not injections. they support the molecule glutathione, not a specific delivery form or outcome."},
- "m-nad":{img:"m-nad",tags:["weekly","age & clarity"],title:'nad+ <em>injection</em>',sub:"as low as $99 / vial|*taken 3x a week",
+ "m-nad":{img:"m-nad",tags:["weekly","age & clarity"],title:'nad+ <em>injection</em>',sub:"$140 / vial|*taken 3x a week",
   desc:"supports energy, focus, recovery, and healthy aging^4 6 8.",
   list:["nad+ is a coenzyme found in every cell of the body and is essential for energy production^2 5.","plays a key role in your cell's natural repair processes, metabolism, and mitochondrial function^2 5 9.","nad+ levels naturally decline with age, stress, and lifestyle factors^2 5.","delivered to your doorstep.","self-administered injections 3x a week. 1 month supply."],
   note:"sourced from 503a & 503b pharmacies in the usa. this product can only be purchased with medical clearance.",
@@ -1594,9 +1593,11 @@ window.addEventListener("click",e=>{const t=e.target.closest(".dw-tt[data-dwp]")
 /* pop-ups: vertical scroll only (no sideways wobble on touch screens) */
 .pm-wrap,.ofp-wrap,.hw-wrap,.ms-wrap,.geo-wrap{overflow:hidden;overscroll-behavior:contain}
 .pm-top{overflow-x:clip}
-.pm-wrap .pm,.ofp,.hw-wrap>div:not([class*=scrim]),.ms{overflow-x:hidden!important;overscroll-behavior:contain}
+.pm-wrap .pm,.ofp,.hw-wrap>div:not([class*=scrim]),.ms,.geo-wrap>div:not([class*=scrim]){overflow-x:hidden!important;overscroll-behavior:contain}
 @media (max-width:1024px){
-.pm-wrap .pm,.ofp,.hw-wrap>div:not([class*=scrim]),.ms{touch-action:pan-y}
+.pm-wrap .pm,.ofp,.hw-wrap>div:not([class*=scrim]),.ms,.geo-wrap>div:not([class*=scrim]){touch-action:pan-y}
+/* power of / get started / choose the right solution: no small text under the titles */
+#power .pw-head .pw-sub,#start .os-note,#other .os-note{display:none!important}
 .pm-sl0{white-space:normal!important}
 }
 </style>
@@ -1956,7 +1957,6 @@ a.slc:hover .slc-img::before{opacity:1}
 .os-head{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding:0 max(28px,5vw)}
 .os-head h2{font-size:clamp(2.1rem,4.2vw,3.4rem);font-weight:var(--w-bold);letter-spacing:-.05em;line-height:1;color:var(--sage);text-align:left}
 .os-head h2 .hl{color:var(--lime)}
-.os-note{margin-top:18px;font-size:.72rem;font-weight:var(--w-light);color:var(--small);letter-spacing:.02em}
 .os-intro{max-width:44ch;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:6px}
 .os-intro p{font-size:1rem;line-height:1.45;color:var(--ink)}
 .os-intro .btn{height:40px;padding:0 22px}
@@ -2022,19 +2022,13 @@ a.slc:hover .slc-img::before{opacity:1}
 .os-rail{padding-left:calc(var(--rail-indent) - 30px)!important;scroll-padding-left:calc(var(--rail-indent) - 30px)!important;padding-top:8px!important}
 .os-card h3{color:var(--ink)!important;font-weight:var(--w-med)!important}
 .os-card h3 em{color:#eef1e6!important;font-style:normal;font-variation-settings:"ital" 100;font-weight:var(--w-light);font-size:.64em}
-.pw-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:150px max(46px,9vw) 0;margin-bottom:120px}
-.pw-head h2{font-size:2.6rem;font-weight:var(--w-bold);color:var(--sage);letter-spacing:-.045em;line-height:1.04;max-width:12ch}
-.pw-head h2 .hl{color:var(--lime)}
-.pw-sub{margin-top:14px;max-width:34ch;font-size:.86rem;line-height:1.5;color:var(--body)}
 .pw-sr{max-width:30ch;display:flex;flex-direction:column;align-items:flex-end;gap:16px;text-align:right}
 .pw-sr .stat{font-size:1.35rem;line-height:1.2;font-weight:var(--w-med);color:var(--ink);letter-spacing:-.02em}
 .pw-sr .stat .hl{color:var(--lime)}
 .pw-sr .btn{height:40px;padding:0 22px}
 .pw-c,.sl-checks li{background:linear-gradient(180deg,rgba(81,90,69,.95) 0%,rgba(60,69,54,.95) 50%,rgba(52,62,51,.95) 100%)!important;border:1px solid rgba(214,222,196,.07)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:17px!important}
 .pw-hero::before{background:linear-gradient(180deg,rgba(24,38,28,.34) 0%,rgba(24,38,28,.42) 45%,rgba(22,30,22,.62) 100%)!important}
-@media (max-width:760px){.pw-head{flex-direction:column;align-items:flex-start;padding:80px 22px 0;margin-bottom:60px}
-.pw-sr{align-items:flex-start;text-align:left}
-.pw-head h2{font-size:2.2rem}}
+@media (max-width:760px){.pw-sr{align-items:flex-start;text-align:left}}
 .band-photo{padding-bottom:48px!important}
 .pw-hero{padding-bottom:60px!important}
 .sl-banner,.pcard,.pw-c,.os-card,.sl-checks li{border-radius:26px!important}
@@ -2042,11 +2036,9 @@ a.slc:hover .slc-img::before{opacity:1}
 .gs-ico{position:absolute;left:14px;top:10px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--lime);background:rgba(214,227,168,.08);border:1px solid rgba(214,227,168,.18);z-index:2}
 .gs-ico svg{width:16px;height:16px}
 .gs-card:hover .gs-n{transform:translateY(-6px)}
-#start{margin-top:8px}
 #start .os-band{padding-bottom:48px!important}
 .sl-hero:not(.pw-hero) .sl-banner{margin:20px 20px 0!important}
 .os-title{padding:0!important;margin:56px 0 14px!important}
-.pw-head{margin-bottom:40px!important}
 .pw-hero .os-title{margin-top:0!important}
 .pw-hero .os-title,.pw-hero .os-rail{position:relative;z-index:1}
 .pw-big{position:relative;z-index:1;width:76px;height:76px;color:var(--sage);opacity:.9;transition:transform .55s var(--ease)}
@@ -2112,7 +2104,6 @@ a.slc:hover .slc-img::before{opacity:1}
 .band-photo>.band-sub{max-width:44ch!important}
 .band-photo>.sr{max-width:none!important;width:min(460px,38vw)}
 .band-photo>.sr .stat{max-width:none!important}
-.pw-sub{max-width:52ch!important}
 .pw-sr{max-width:none!important;width:min(420px,36vw)}}
 .vt{display:flex!important;flex-direction:column;align-items:center;gap:0!important;overflow:visible!important;padding:10px 20px 0!important;cursor:auto!important;scroll-snap-type:none!important}
 .vt>.os-card{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;min-height:0!important;height:auto!important;width:min(560px,100%);padding:0!important;display:flex!important;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s var(--ease)}
@@ -2215,7 +2206,6 @@ a.slc:hover .slc-img::before{opacity:1}
 .pw-hero .pw-rail~.sl-disc,.pw-hero .sl-disc{margin-top:57px!important}
 #solutions{margin-top:38px!important}
 #perks{margin-top:48px!important}
-#other{margin-top:48px!important}
 .hl-track{animation:none!important}
 .hl-scroll{overflow-x:auto;scrollbar-width:none;cursor:grab;padding:10px 0}
 .hl-scroll::-webkit-scrollbar{display:none}
@@ -2309,11 +2299,6 @@ window.addEventListener("click",e=>{const g=e.target.closest("#slGrid [data-prod
 // "get started" in the top section opens the how-to-book pop-up
 window.addEventListener("click",e=>{const b=e.target.closest("[data-hw]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();const c=b.closest("section");const card=c&&c.querySelector(".pcard2");window.nmColor(card?getComputedStyle(card).backgroundColor:"");window.nmHW(b.dataset.hw)},true);
 </script>
-
-<style>
-/* power of / get started / choose the right solution: no small text under the titles on phones and tablets */
-@media (max-width:1024px){#power .pw-head .pw-sub,#start .os-note,#other .os-note{display:none!important}}
-</style>
 <style>
 #quiz{margin-top:8px}
 .qz-panel{position:relative;border-radius:26px;overflow:hidden;background:#2a2d17;min-height:calc(100vh - 90px);display:flex;align-items:center;justify-content:center;padding:80px 20px 60px}
@@ -2408,4 +2393,4 @@ show();
 })();
 </script>
 
-</html>
+</body></html>
