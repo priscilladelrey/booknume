@@ -1492,10 +1492,10 @@ addEventListener("load",sync);setTimeout(sync,300);sync();})();
 window.NM_MC=window.NM_MC||"https://booknume.us18.list-manage.com/subscribe/post?u=a94bd1d567bb907a742212273&id=7ac3a4a04a&f_id=00abb3e6f0";
 window.nmSubscribe=function(d){try{
  // the nume portal saves the sign-up and sends the welcome email for the journey they picked; mailchimp is only the backup if the portal can't be reached
- const mc=()=>{const u=new URL(window.NM_MC.replace("/subscribe/post?","/subscribe/post-json?"));for(const k in d)if(d[k])u.searchParams.set(k,d[k]);
+ const mc=()=>new Promise(ok=>{const u=new URL(window.NM_MC.replace("/subscribe/post?","/subscribe/post-json?"));for(const k in d)if(d[k])u.searchParams.set(k,d[k]);
  const q=new URLSearchParams(window.NM_MC.split("?")[1]||"");u.searchParams.set("b_"+q.get("u")+"_"+q.get("id"),"");
- const cb="nmMC"+Date.now()+Math.floor(Math.random()*1e4);u.searchParams.set("c",cb);const sc=document.createElement("script");window[cb]=()=>{delete window[cb];sc.remove()};sc.onerror=()=>sc.remove();sc.src=u.toString();document.head.appendChild(sc)};
- fetch("https://portal.booknume.com/api/b/signup",{method:"POST",keepalive:true,headers:{"content-type":"application/json","x-nume":"1"},body:JSON.stringify({email:d.EMAIL,name:d.FNAME||"",phone:d.PHONE||"",journey:d.JOURNEY,offer:d.OFFER||"",page:location.pathname})}).then(r=>{if(!r.ok&&r.status!==429)mc()}).catch(mc);return true}catch(e){return false}};
+ const cb="nmMC"+Date.now()+Math.floor(Math.random()*1e4);u.searchParams.set("c",cb);const sc=document.createElement("script");window[cb]=()=>{delete window[cb];sc.remove();ok()};sc.onerror=()=>{sc.remove();ok()};sc.src=u.toString();document.head.appendChild(sc)});
+ window.nmSent=fetch("https://portal.booknume.com/api/b/signup",{method:"POST",keepalive:true,headers:{"content-type":"application/json","x-nume":"1"},body:JSON.stringify({email:d.EMAIL,name:d.FNAME||"",phone:d.PHONE||"",journey:d.JOURNEY,offer:d.OFFER||"",page:location.pathname})}).then(r=>{if(!r.ok&&r.status!==429)return mc()}).catch(mc);return true}catch(e){return false}};
 (()=>{const W=document.getElementById("ofpWrap"),B=document.getElementById("ofpBody");if(!W||!B)return;
 const JR=[["athletic","athletic performance"],["longevity","longevity"],["beauty","beauty"],["wellness","overall wellness"]];
 const CFG={
@@ -1516,11 +1516,14 @@ function render(host,kind,dest,inline){const c=CFG[kind];
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent="please add a valid email.";f.EMAIL.focus();return}
   if(!(dg.length===10||(dg.length===11&&dg[0]==="1")||(ph[0]==="+"&&dg.length>7&&dg.length<16))){err.textContent="please add a valid phone number.";f.PHONE.focus();return}
   window.nmSubscribe({EMAIL:em,FNAME:nm,PHONE:ph,JOURNEY:pick,OFFER:c.offer});
+  if(kind==="pb"){try{sessionStorage.setItem("nmBook",JSON.stringify({name:nm,email:em,phone:ph}))}catch(e){}
+   host.innerHTML='<h2>you\'re <span class="hl">in</span></h2><p>your 10% off is saved. taking you to our calendar…</p><p class="of-done"><a class="of-go" style="display:inline-block;text-decoration:none" href="/book" data-nooffer>continue to booking</a></p>';
+   Promise.race([Promise.all([window.nmSent,new Promise(r=>setTimeout(r,900))]),new Promise(r=>setTimeout(r,5000))]).then(()=>location.assign("/book"));return}
   if(dest)window.open(dest,"_blank","noopener");
   host.innerHTML=`<h2>you're <span class="hl">in</span></h2><p>your ${kind==="pb"?"10% off":"$10 off"} and your ${JR.find(j=>j[0]===pick)[1]} journey are on the way to your inbox.</p>${dest?`<p class="of-done"><a class="of-go" style="display:inline-block;text-decoration:none" href="${dest}" target="_blank" rel="noopener" data-nooffer>${c.go}</a></p>`:""}`;});
- const sk=host.querySelector(".of-skip");if(sk)sk.addEventListener("click",()=>{window.open(dest,"_blank","noopener");close()});}
+ const sk=host.querySelector(".of-skip");if(sk)sk.addEventListener("click",()=>{if(kind==="pb"){location.assign("/book");return}window.open(dest,"_blank","noopener");close()});}
 let prevOv="";
-const open=(kind,dest)=>{render(B,kind,dest,false);W.dataset.kind=kind;prevOv=document.body.style.overflow;W.hidden=false;requestAnimationFrame(()=>W.classList.add("on"));document.body.style.overflow="hidden";setTimeout(()=>{const o=B.querySelector(".of-opt");o&&o.focus()},60)};
+const open=(kind,dest)=>{if(kind==="pb"&&dest)dest="/book";render(B,kind,dest,false);W.dataset.kind=kind;prevOv=document.body.style.overflow;W.hidden=false;requestAnimationFrame(()=>W.classList.add("on"));document.body.style.overflow="hidden";setTimeout(()=>{const o=B.querySelector(".of-opt");o&&o.focus()},60)};
 const close=()=>{W.classList.remove("on");document.body.style.overflow=prevOv==="hidden"?"hidden":"";setTimeout(()=>W.hidden=true,350)};
 window.nmOffer=open;window.nmOfferInline=(el,kind)=>{el.classList.add("ofp","inline");render(el,kind,"",true)};
 const tagA=a=>{if(a.hasAttribute("data-nooffer"))return;const h=a.getAttribute("href")||"";if(h==="#"&&a.dataset.offerDest)return;const kind=isPB(h)?"pb":isAltro(h)?"altro":"";if(!kind){if(a.dataset.offerDest&&h&&h!=="#"){delete a.dataset.offerDest;delete a.dataset.offerKind}return}a.dataset.offerDest=a.href;a.dataset.offerKind=kind;a.setAttribute("href","#");a.removeAttribute("target")};
