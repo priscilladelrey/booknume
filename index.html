@@ -1508,31 +1508,32 @@ addEventListener("load",sync);setTimeout(sync,300);sync();})();
 // 10% off form pop-up
 // offer pop-ups: "practice better 10% off" (booking links) and "altro 10 off" (order links)
 window.NM_MC=window.NM_MC||"https://booknume.us18.list-manage.com/subscribe/post?u=a94bd1d567bb907a742212273&id=7ac3a4a04a&f_id=00abb3e6f0";
-window.nmSubscribe=window.nmSubscribe||function(d){try{if(!window.NM_MC)return false;
- // mailchimp jsonp endpoint: works cross-site and reports success or error
- const u=new URL(window.NM_MC.replace("/subscribe/post?","/subscribe/post-json?"));for(const k in d)if(d[k])u.searchParams.set(k,d[k]);
+window.nmSubscribe=function(d){try{
+ // the nume portal saves the sign-up and sends the welcome email for the journey they picked; mailchimp is only the backup if the portal can't be reached
+ const mc=()=>{const u=new URL(window.NM_MC.replace("/subscribe/post?","/subscribe/post-json?"));for(const k in d)if(d[k])u.searchParams.set(k,d[k]);
  const q=new URLSearchParams(window.NM_MC.split("?")[1]||"");u.searchParams.set("b_"+q.get("u")+"_"+q.get("id"),"");
- const cb="nmMC"+Date.now()+Math.floor(Math.random()*1e4);u.searchParams.set("c",cb);
- const sc=document.createElement("script");window[cb]=r=>{window.nmLastMC=r;try{console.log("[nume] mailchimp:",r&&r.result,r&&r.msg)}catch(e){}delete window[cb];sc.remove()};
- sc.onerror=()=>{window.nmLastMC={result:"error",msg:"network"};sc.remove()};sc.src=u.toString();document.head.appendChild(sc);return true}catch(e){return false}};
+ const cb="nmMC"+Date.now()+Math.floor(Math.random()*1e4);u.searchParams.set("c",cb);const sc=document.createElement("script");window[cb]=()=>{delete window[cb];sc.remove()};sc.onerror=()=>sc.remove();sc.src=u.toString();document.head.appendChild(sc)};
+ fetch("https://portal.booknume.com/api/b/signup",{method:"POST",keepalive:true,headers:{"content-type":"application/json","x-nume":"1"},body:JSON.stringify({email:d.EMAIL,name:d.FNAME||"",phone:d.PHONE||"",journey:d.JOURNEY,offer:d.OFFER||"",page:location.pathname})}).then(r=>{if(!r.ok&&r.status!==429)mc()}).catch(mc);return true}catch(e){return false}};
 (()=>{const W=document.getElementById("ofpWrap"),B=document.getElementById("ofpBody");if(!W||!B)return;
 const JR=[["athletic","athletic performance"],["longevity","longevity"],["beauty","beauty"],["wellness","overall wellness"]];
 const CFG={
- pb:{name:"practice better 10% off",title:'<span class="hl">10% off</span>',text:"enjoy 10% off your first 4 iv hydration sessions by choosing your wellness journey below and entering your email",btn:"claim 10% off",go:"continue to booking",offer:"pb-10off"},
- altro:{name:"altro 10 off",title:'<span class="hl">$10 off</span> your first order',text:"enjoy $10 off your first order for any wellness solutions with nume by choosing your wellness journey below and entering your email",btn:"claim $10 off",go:"continue to order",offer:"altro-10off"}};
+ pb:{name:"practice better 10% off",title:'<span class="hl">10% off</span>',text:"enjoy 10% off your first 4 iv hydration sessions by choosing your wellness journey below and filling in your details",btn:"claim 10% off",go:"continue to booking",offer:"pb-10off"},
+ altro:{name:"altro 10 off",title:'<span class="hl">$10 off</span> your first order',text:"enjoy $10 off your first order for any wellness solutions with nume by choosing your wellness journey below and filling in your details",btn:"claim $10 off",go:"continue to order",offer:"altro-10off"}};
 const isPB=h=>/practicebetter\.io|booknume\.com\/booknume/.test(h),isAltro=h=>/altroapp\.com/.test(h);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
 function render(host,kind,dest,inline){const c=CFG[kind];
- host.innerHTML=`<h2 ${inline?"":'id="ofpTitle"'}>${c.title}</h2><p>${c.text}</p><p class="of-q">what wellness journey are you on?</p><div class="of-opts" role="radiogroup" aria-label="what wellness journey are you on?">${JR.map(([k,t],i)=>`<button type="button" class="of-opt" role="radio" aria-checked="false" tabindex="${i?-1:0}" data-j="${k}">${t}</button>`).join("")}</div><form class="of-form" novalidate><input class="of-in" name="EMAIL" type="email" placeholder="email" autocomplete="email" required><p class="of-err" aria-live="polite"></p><button class="of-go" type="submit">${c.btn}</button></form>${dest?`<button type="button" class="of-skip">no thanks, ${c.go}</button>`:""}<p class="of-fine">by submitting you agree to receive emails from nume. unsubscribe anytime.</p>`;
+ host.innerHTML=`<h2 ${inline?"":'id="ofpTitle"'}>${c.title}</h2><p>${c.text}</p><p class="of-q">what wellness journey are you on?</p><div class="of-opts" role="radiogroup" aria-label="what wellness journey are you on?">${JR.map(([k,t],i)=>`<button type="button" class="of-opt" role="radio" aria-checked="false" tabindex="${i?-1:0}" data-j="${k}">${t}</button>`).join("")}</div><form class="of-form" novalidate><input class="of-in" name="FNAME" type="text" placeholder="full name" aria-label="full name" autocomplete="name" maxlength="60" required><input class="of-in" name="EMAIL" type="email" placeholder="email" aria-label="email" autocomplete="email" required><input class="of-in" name="PHONE" type="tel" inputmode="tel" placeholder="phone number" aria-label="phone number" autocomplete="tel" maxlength="24" required><p class="of-err" aria-live="polite"></p><button class="of-go" type="submit">${c.btn}</button></form>${dest?`<button type="button" class="of-skip">no thanks, ${c.go}</button>`:""}<p class="of-fine">by submitting you agree to receive emails from nume. unsubscribe anytime.</p>`;
  let pick="";const opts=[...host.querySelectorAll(".of-opt")];
  const sel=b=>{opts.forEach(o=>{const on=o===b;o.setAttribute("aria-checked",on);o.tabIndex=on?0:-1});pick=b.dataset.j};
  opts.forEach((o,i)=>{o.addEventListener("click",()=>sel(o));o.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const n=opts[(i+d+opts.length)%opts.length];sel(n);n.focus()})});
  const f=host.querySelector(".of-form"),err=host.querySelector(".of-err");
- f.addEventListener("submit",e=>{e.preventDefault();err.textContent="";const em=f.EMAIL.value.trim();
+ f.addEventListener("submit",e=>{e.preventDefault();err.textContent="";const em=f.EMAIL.value.trim(),nm=f.FNAME.value.trim(),ph=f.PHONE.value.trim(),dg=ph.replace(/\D/g,"");
   if(!pick){err.textContent="please choose your wellness journey.";return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent="please add a valid email.";return}
-  window.nmSubscribe({EMAIL:em,JOURNEY:pick,OFFER:c.offer});
+  if(nm.length<2){err.textContent="please add your name.";f.FNAME.focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent="please add a valid email.";f.EMAIL.focus();return}
+  if(!(dg.length===10||(dg.length===11&&dg[0]==="1")||(ph[0]==="+"&&dg.length>7&&dg.length<16))){err.textContent="please add a valid phone number.";f.PHONE.focus();return}
+  window.nmSubscribe({EMAIL:em,FNAME:nm,PHONE:ph,JOURNEY:pick,OFFER:c.offer});
   if(dest)window.open(dest,"_blank","noopener");
   host.innerHTML=`<h2>you're <span class="hl">in</span></h2><p>your ${kind==="pb"?"10% off":"$10 off"} and your ${JR.find(j=>j[0]===pick)[1]} journey are on the way to your inbox.</p>${dest?`<p class="of-done"><a class="of-go" style="display:inline-block;text-decoration:none" href="${dest}" target="_blank" rel="noopener" data-nooffer>${c.go}</a></p>`:""}`;});
  const sk=host.querySelector(".of-skip");if(sk)sk.addEventListener("click",()=>{window.open(dest,"_blank","noopener");close()});}
