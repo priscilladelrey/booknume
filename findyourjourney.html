@@ -2732,5 +2732,9 @@ html,body{background:var(--jpage,#283723)!important;transition:background .5s ea
 .sitefoot .fbook .btn.f-offer{background:var(--fb)!important}
 .sitefoot .fbook .btn.btn:hover{background:color-mix(in srgb,var(--fb) 74%,#fff)!important}
 .sitefoot .fsoc.fsoc a:hover{background:color-mix(in srgb,var(--fb) 78%,#fff)!important;color:#f1fff7!important}.sitefoot .fvisit.fvisit:hover{border-color:rgba(241,255,247,.36)!important}
+</style><style>/* find your journey: 25px more above the title, 25% less between the goals and the slide title */
+.hero-jr.hero-jr#journey2 .hero-copy .jr-top .fj-title{margin-top:25px!important}
+.hero-jr.hero-jr#journey2 .hero-copy .jr-top{margin-bottom:112px!important}
+@media (max-width:760px){.hero-jr.hero-jr#journey2 .hero-copy .jr-top{margin-bottom:45px!important}}
 </style><style>/* form fields: one corner size everywhere */.of-in.of-in,.of-opt.of-opt,.qz-in.qz-in,.qz-opt.qz-opt{border-radius:21px!important}</style><script data-nmhit>/* counts order now clicks by product. no names, no cookies */
 addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.closest("#ofpWrap"))return;const h=a.dataset.offerDest||a.href;if(!/^https?:\/\/([a-z0-9-]+\.)?altroapp\.com\//i.test(h))return;const w=a.closest("[data-product],.pcard,.pcard2,.jcard,.jc"),t=(a.closest(".pm")?document.getElementById("pmTitle"):w&&w.querySelector("h2,h3"))||null,p=(t?t.textContent:"shop").replace(/\s+/g," ").trim().slice(0,60)||"shop";fetch("https://portal.booknume.com/api/b/hit",{method:"POST",keepalive:true,headers:{"content-type":"application/json","x-nume":"1"},body:JSON.stringify({p})}).catch(()=>{})},true);</script>

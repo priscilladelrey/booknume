@@ -1110,7 +1110,7 @@ html{scroll-padding-top:74px}
   
 
   
-    <section class="frame" id="care-sec" data-navbg="#30485c">
+    <section class="frame" id="care-sec" data-navbg="#435240">
     <div class="feat quality care ph-band">
       <img loading="lazy" decoding="async" class="sec-bg" src="/img/40375b86e9af.webp" alt="" aria-hidden="true"><span class="sec-fade" aria-hidden="true"></span>
       <div class="care-l">
@@ -2824,6 +2824,17 @@ if(innerWidth>1024&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setT
 @media (max-width:760px){#rx-sec#rx-sec#rx-sec#rx-sec,#tele-sec#tele-sec#tele-sec#tele-sec{padding-top:120px}}
 /* round 9: small line under the 10% off title matches the title */
 #offer#offer#offer .ab-offer .ab-sub{color:rgb(238,241,230)!important;text-shadow:0 0 3px rgba(43,28,11,.35),0 1px 18px rgba(43,28,11,.75)}
+</style><style>/* about (book nume): the top photo melts into the section color, 25px more room below */
+#about-top#about-top#about-top{box-shadow:0 60px 0 0 #2b3329;background:#2b3329;margin-bottom:0!important;padding-bottom:25px}
+#about-top#about-top .band.band{background:#2b3329!important}
+#about-top#about-top .sec-bg.sec-bg{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 42%,rgba(0,0,0,.45) 70%,transparent 94%)!important;mask-image:linear-gradient(180deg,#000 0,#000 42%,rgba(0,0,0,.45) 70%,transparent 94%)!important}
+/* wellness solutions: the photo fades into its own blue */
+#solutions#solutions#solutions{background:linear-gradient(180deg,#2b3329 0,#2b3329 40px,color-mix(in srgb,#2b3329 50%,#2a5563) 220px,#2a5563 440px,#2a5563 100%)}
+/* clinician guided: leaf green from the photo, blends in from the blue above */
+#care-sec#care-sec#care-sec#care-sec{padding-top:190px;padding-bottom:115px;background:linear-gradient(180deg,#2a5563 0,color-mix(in srgb,#2a5563 50%,#435240) 95px,#435240 190px)}
+#care-sec#care-sec#care-sec#care-sec .care .cc.cc{background:rgba(67,82,64,.8)!important}
+#tele-sec#tele-sec#tele-sec#tele-sec#tele-sec{background:linear-gradient(180deg,#435240 0,color-mix(in srgb,#435240 50%,#3e2e1c) 90px,#3e2e1c 190px)}
+@media (max-width:760px){#care-sec#care-sec#care-sec#care-sec{padding-top:130px;padding-bottom:75px;background:linear-gradient(180deg,#2a5563 0,#435240 130px)}}
 </style><style>/* form fields: one corner size everywhere */.of-in.of-in,.of-opt.of-opt,.qz-in.qz-in,.qz-opt.qz-opt{border-radius:21px!important}</style><script data-nmhit>/* counts order now clicks by product. no names, no cookies */
 addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.closest("#ofpWrap"))return;const h=a.dataset.offerDest||a.href;if(!/^https?:\/\/([a-z0-9-]+\.)?altroapp\.com\//i.test(h))return;const w=a.closest("[data-product],.pcard,.pcard2,.jcard,.jc"),t=(a.closest(".pm")?document.getElementById("pmTitle"):w&&w.querySelector("h2,h3"))||null,p=(t?t.textContent:"shop").replace(/\s+/g," ").trim().slice(0,60)||"shop";fetch("https://portal.booknume.com/api/b/hit",{method:"POST",keepalive:true,headers:{"content-type":"application/json","x-nume":"1"},body:JSON.stringify({p})}).catch(()=>{})},true);</script>
 <style>
